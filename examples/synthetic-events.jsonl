@@ -1,0 +1,7 @@
+{"ts":"2026-12-18T09:00:00-03:00","event_type":"login_failure","actor":"demo-user","host":"demo-portal","src_ip":"192.0.2.20","detail":"Synthetic incorrect credential entry"}
+{"ts":"2026-12-18T12:03:00Z","event_type":"login_failure","actor":"DEMO-USER","host":"DEMO-PORTAL","src_ip":"192.0.2.20","detail":"Synthetic incorrect credential entry"}
+{"ts":"2026-12-18T12:06:00+00:00","event_type":"login_failure","actor":"demo-user","host":"demo-portal","src_ip":"192.0.2.20","detail":"Synthetic incorrect credential entry"}
+{"ts":"2026-12-18T12:10:00Z","event_type":"login_success","actor":"demo-user","host":"demo-portal","src_ip":"192.0.2.20","detail":"Synthetic sign-in accepted after help desk assisted"}
+{"ts":"2026-12-18T12:15:00Z","event_type":"privilege_change","actor":"demo-admin","host":"demo-app","detail":"Synthetic permission update awaiting change-ticket verification"}
+{"ts":"2026-12-18T12:18:00Z","event_type":"policy_denied","actor":"demo-user","host":"demo-app","detail":"Synthetic access rule denied a restricted resource"}
+{"ts":"2026-12-18T12:20:00Z","event_type":"endpoint_alert","actor":"demo-system","host":"demo-workstation","detail":"Synthetic endpoint protection alert; independent review pending"}
