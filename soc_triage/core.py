@@ -212,7 +212,7 @@ class Store:
         if state not in REVIEW_STATES:
             raise ValueError("Invalid review status")
         note = plain_text(note, "Review note")
-        # A prefix is accepted only if unambiguous; it improves command-line ergonomics.
+        # Aceite um prefixo somente quando não houver ambiguidade, facilitando o uso da CLI.
         if not isinstance(alert_id, str) or not re.fullmatch(r"[0-9a-f]{12,64}", alert_id):
             raise ValueError("Use a 12..64 character hexadecimal alert ID")
         rows = self.db.execute("SELECT id,status FROM alerts WHERE id LIKE ?", (alert_id + "%",)).fetchall()
