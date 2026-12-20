@@ -68,6 +68,24 @@ class StoreTests(unittest.TestCase):
             self.store.ingest(path)
         self.assertEqual([],self.store.report()["events"])
 
+    def test_duplicate_json_keys_rejected_atomically(self):
+        path = self.write_events(BASE)
+        # Chave repetida torna a identidade do evento ambígua, mesmo se o parser escolher a última.
+        line = json.dumps(BASE).replace('"actor":', '"actor":"Other-User","actor":')
+        with path.open("a", encoding="utf-8") as output:
+            output.write("\n" + line)
+        with self.assertRaisesRegex(ValueError, "line 2"):
+            self.store.ingest(path)
+        self.assertEqual([], self.store.report()["events"])
+
+    def test_deeply_nested_json_rejected_without_partial_import(self):
+        path = self.write_events(BASE)
+        with path.open("a", encoding="utf-8") as output:
+            output.write("\n" + "[" * 10000 + "null" + "]" * 10000)
+        with self.assertRaisesRegex(ValueError, "line 2"):
+            self.store.ingest(path)
+        self.assertEqual([], self.store.report()["events"])
+
     def test_reviews_stable_after_rescan(self):
         self.store.ingest(EXAMPLE)
         self.store.scan()

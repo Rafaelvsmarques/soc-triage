@@ -109,13 +109,22 @@ def read_jsonl(path: Path):
     lines = raw.splitlines()
     if len(lines) > MAX_EVENTS:
         raise ValueError("Input exceeds 10,000 lines")
+    def unique_fields(pairs):
+        # Duas chaves iguais podem ocultar um valor contraditório no mesmo evento.
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"Duplicate JSON field: {key}")
+            result[key] = value
+        return result
+
     events = []
     for index, line in enumerate(lines, 1):
         if not line.strip():
             continue
         try:
-            events.append(normalize(json.loads(line)))
-        except (ValueError, TypeError) as exc:
+            events.append(normalize(json.loads(line, object_pairs_hook=unique_fields)))
+        except (ValueError, TypeError, RecursionError) as exc:
             raise ValueError(f"Invalid input at line {index}: {exc}") from exc
     return events
 
